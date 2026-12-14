@@ -75,7 +75,7 @@
 
   function openForm(guest) {
     current = guest;
-    el.greeting.textContent = guest.members.length > 1 ? 'Дорогие ' + guest.name + '!' : 'Дорогой гость, ' + guest.name + '!';
+    el.greeting.textContent = guest.name + ', мы очень вас ждём!';
     el.people.textContent = '';
     guest.members.forEach(function (name, index) {
       el.people.appendChild(buildPersonCard(name, index));

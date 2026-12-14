@@ -3,25 +3,97 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Приглашение на свадьбу</title>
+  <title>Алиса и Максим — приглашение на свадьбу</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="style.css">
+  <script src="page.js"></script>
 </head>
 <body>
-  <main>
+  <main class="page">
     <header class="hero">
-      <h1>[Имена]</h1>
-      <p class="date">[Дата]</p>
+      <div class="deco deco-sunburst" aria-hidden="true"></div>
+      <svg class="deco deco-branch" aria-hidden="true" viewBox="0 0 260 200" fill="currentColor">
+        <path d="M250 8 C 200 30, 150 60, 110 100 S 40 170, 6 192" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        <ellipse cx="222" cy="22" rx="20" ry="7" transform="rotate(-30 222 22)"/>
+        <ellipse cx="205" cy="44" rx="22" ry="7" transform="rotate(35 205 44)"/>
+        <ellipse cx="180" cy="44" rx="20" ry="6.5" transform="rotate(-40 180 44)"/>
+        <ellipse cx="160" cy="72" rx="23" ry="7" transform="rotate(30 160 72)"/>
+        <ellipse cx="134" cy="72" rx="21" ry="6.5" transform="rotate(-45 134 72)"/>
+        <ellipse cx="116" cy="104" rx="24" ry="7.5" transform="rotate(25 116 104)"/>
+        <ellipse cx="88" cy="106" rx="21" ry="6.5" transform="rotate(-50 88 106)"/>
+        <ellipse cx="74" cy="140" rx="22" ry="7" transform="rotate(20 74 140)"/>
+        <ellipse cx="46" cy="146" rx="19" ry="6" transform="rotate(-55 46 146)"/>
+        <circle cx="150" cy="88" r="7" opacity=".55"/>
+        <circle cx="96" cy="128" r="6" opacity=".55"/>
+      </svg>
+      <div class="seal" aria-hidden="true">АМ</div>
+      <div class="big-date" aria-hidden="true"><span>14</span><span>08</span><span>27</span></div>
+      <p class="hero-pre">Приглашаем на нашу свадьбу</p>
+      <h1 class="names"><span>Алиса</span><span class="amp">&amp;</span><span>Максим</span></h1>
+      <p class="hero-date"><time datetime="2027-08-14">14 августа 2027, суббота</time></p>
+      <p class="countdown" id="countdown" hidden></p>
     </header>
 
-    <section class="info">
-      <h2>Где и когда</h2>
-      <p>[Место, адрес, время]</p>
-      <h2>Полезное</h2>
-      <p>[Ссылки: карта, чат гостей и т.д.]</p>
+    <section class="block intro">
+      <p>Дорогие родные и друзья! Этим летом мы станем семьёй и очень хотим провести этот день рядом с вами. Ниже — всё, что нужно знать, а в самом конце можно ответить, получится ли у вас прийти.</p>
     </section>
 
-    <section class="rsvp" aria-live="polite">
-      <h2>Подтвердите, пожалуйста, присутствие</h2>
+    <section class="block program">
+      <h2>Программа дня</h2>
+      <ol class="timeline">
+        <li><time>15:00</time><div><h3>Сбор гостей</h3><p>Фуршет и лимонады в саду усадьбы</p></div></li>
+        <li><time>16:00</time><div><h3>Регистрация</h3><p>Выездная церемония у пруда</p></div></li>
+        <li><time>17:00</time><div><h3>Ужин</h3><p>Банкет в белом зале, тосты и танцы</p></div></li>
+        <li><time>22:30</time><div><h3>Торт</h3><p>И немного фейерверка</p></div></li>
+        <li><time>23:30</time><div><h3>Завершение</h3><p>Трансфер обратно в город</p></div></li>
+      </ol>
+    </section>
+
+    <section class="block place">
+      <h2>Место</h2>
+      <p class="venue">Усадьба «Тестовая»</p>
+      <p>Московская область, деревня Примерная, улица Садовая, 1</p>
+      <p class="links">
+        <a href="https://yandex.ru/maps/?text=%D0%9A%D1%80%D0%B0%D1%81%D0%BD%D0%B0%D1%8F%20%D0%BF%D0%BB%D0%BE%D1%89%D0%B0%D0%B4%D1%8C" target="_blank" rel="noopener">Яндекс Карты</a>
+        <a href="https://2gis.ru/moscow" target="_blank" rel="noopener">2ГИС</a>
+      </p>
+      <p>Парковка есть на территории. Автобус для гостей отправится от метро «Тестовская» в 14:00.</p>
+    </section>
+
+    <section class="block dress">
+      <h2>Дресс-код</h2>
+      <p>Будем рады, если вы поддержите палитру праздника:</p>
+      <ul class="swatches">
+        <li style="--c:#9CAF88">Шалфей</li>
+        <li style="--c:#B9C9DA">Пыльный голубой</li>
+        <li style="--c:#E2CFB6">Песок</li>
+        <li style="--c:#C98F7A">Терракота</li>
+      </ul>
+      <p>Белый оставим невесте.</p>
+    </section>
+
+    <section class="block details">
+      <h2>Детали</h2>
+      <dl>
+        <dt>Подарки</dt>
+        <dd>Мы копим на путешествие, поэтому будем благодарны за вклад в его бюджет.</dd>
+        <dt>Цветы</dt>
+        <dd>Вместо букета подарите нам бутылку вина: откроем её на годовщину.</dd>
+        <dt>Дети</dt>
+        <dd>Будем рады детям, для них будет отдельный аниматор.</dd>
+      </dl>
+    </section>
+
+    <section class="block contacts">
+      <h2>Вопросы</h2>
+      <p>Координатор Ольга: <a href="tel:+70000000000">+7 000 000-00-00</a></p>
+      <p><a href="https://t.me/" target="_blank" rel="noopener">Чат гостей в Telegram</a></p>
+    </section>
+
+    <section class="block rsvp" aria-live="polite">
+      <h2>Вы придёте?</h2>
+      <p class="deadline">Пожалуйста, ответьте до 1 июля 2027.</p>
 
       <div id="screen-loading" class="screen">
         <p>Загружаем список гостей…</p>
@@ -39,7 +111,7 @@
       </div>
 
       <form id="screen-form" class="screen" hidden novalidate>
-        <h3 id="form-greeting"></h3>
+        <h3 id="form-greeting" class="greeting"></h3>
         <div id="people" class="people"></div>
         <label class="comment">
           Комментарий (по желанию)
