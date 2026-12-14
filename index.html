@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Приглашение на свадьбу</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header class="hero">
+      <h1>[Имена]</h1>
+      <p class="date">[Дата]</p>
+    </header>
+
+    <section class="info">
+      <h2>Где и когда</h2>
+      <p>[Место, адрес, время]</p>
+      <h2>Полезное</h2>
+      <p>[Ссылки: карта, чат гостей и т.д.]</p>
+    </section>
+
+    <section class="rsvp" aria-live="polite">
+      <h2>Подтвердите, пожалуйста, присутствие</h2>
+
+      <div id="screen-loading" class="screen">
+        <p>Загружаем список гостей…</p>
+      </div>
+
+      <div id="screen-load-error" class="screen" hidden>
+        <p>Не удалось загрузить список гостей. Проверьте интернет и попробуйте ещё раз.</p>
+        <button type="button" id="retry-load">Повторить</button>
+      </div>
+
+      <div id="screen-list" class="screen" hidden>
+        <p>Найдите себя в списке:</p>
+        <p class="notice" id="list-notice" hidden></p>
+        <ul id="guest-list" class="guest-list"></ul>
+      </div>
+
+      <form id="screen-form" class="screen" hidden novalidate>
+        <h3 id="form-greeting"></h3>
+        <div id="people" class="people"></div>
+        <label class="comment">
+          Комментарий (по желанию)
+          <textarea id="comment" rows="3" maxlength="1000"></textarea>
+        </label>
+        <p class="error" id="form-error" hidden></p>
+        <div class="actions">
+          <button type="button" id="back">Назад</button>
+          <button type="submit" id="submit">Отправить ответ</button>
+        </div>
+      </form>
+
+      <div id="screen-thanks" class="screen" hidden>
+        <p class="thanks">Спасибо, ответ получен!</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
