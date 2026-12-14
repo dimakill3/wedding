@@ -5,8 +5,10 @@
   var THEMES = [
     { id: 'envelope', label: 'Конверт', fonts: 'family=Prata&family=Lora:ital,wght@0,400;0,600;1,400' },
     { id: 'garden', label: 'Сад', fonts: 'family=Marck+Script&family=Manrope:wght@400;600;700' },
-    { id: 'poster', label: 'Афиша', fonts: 'family=Unbounded:wght@600;800&family=Manrope:wght@400;600;700' },
-    { id: 'night', label: 'Вечер', fonts: 'family=Forum&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400' },
+    { id: 'watercolor', label: 'Акварель', fonts: 'family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&family=Lora:wght@400;600' },
+    { id: 'linen', label: 'Лён', fonts: 'family=Alice&family=Manrope:wght@400;600;700' },
+    { id: 'wreath', label: 'Венок', fonts: 'family=Forum&family=Manrope:wght@400;600;700' },
+    { id: 'herbarium', label: 'Гербарий', fonts: 'family=Bad+Script&family=PT+Serif:ital,wght@0,400;0,700;1,400' },
   ];
   var loadedFonts = {};
 
@@ -93,9 +95,47 @@
     node.hidden = false;
   }
 
+  function buildWreath() {
+    var ns = 'http://www.w3.org/2000/svg';
+    var svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('class', 'wreath');
+    svg.setAttribute('viewBox', '-100 -100 200 200');
+    svg.setAttribute('aria-hidden', 'true');
+
+    function point(radius, degrees) {
+      var a = degrees * Math.PI / 180;
+      return (radius * Math.cos(a)).toFixed(1) + ' ' + (radius * Math.sin(a)).toFixed(1);
+    }
+
+    function add(tag, attrs) {
+      var node = document.createElementNS(ns, tag);
+      Object.keys(attrs).forEach(function (key) { node.setAttribute(key, attrs[key]); });
+      svg.appendChild(node);
+    }
+
+    add('path', { d: 'M' + point(82, 95) + ' A82 82 0 0 1 ' + point(82, 265), class: 'stem' });
+    add('path', { d: 'M' + point(82, 85) + ' A82 82 0 0 0 ' + point(82, -85), class: 'stem' });
+
+    [[100, 258, 11], [80, -78, -11]].forEach(function (branch) {
+      for (var deg = branch[0]; branch[2] > 0 ? deg <= branch[1] : deg >= branch[1]; deg += branch[2]) {
+        var tilt = branch[2] > 0 ? 35 : -35;
+        add('ellipse', { rx: 10, ry: 3.6, class: 'leaf', transform: 'translate(' + point(89, deg) + ') rotate(' + (deg + 90 - tilt) + ')' });
+        add('ellipse', { rx: 10, ry: 3.6, class: 'leaf', transform: 'translate(' + point(75, deg) + ') rotate(' + (deg + 90 + tilt) + ')' });
+      }
+    });
+
+    [138, 196, 244, 42, -16, -64].forEach(function (deg) {
+      add('circle', { r: 3.4, class: 'berry', transform: 'translate(' + point(82, deg + 5) + ')' });
+    });
+
+    var seal = document.querySelector('.seal');
+    seal.insertBefore(svg, seal.firstChild);
+  }
+
   applyTheme(initialTheme());
 
   document.addEventListener('DOMContentLoaded', function () {
+    buildWreath();
     buildSwitcher();
     applyTheme(initialTheme());
     renderCountdown();

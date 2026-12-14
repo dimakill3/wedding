@@ -37,39 +37,76 @@ html[data-theme="garden"] {
   --card-radius: 20px;
 }
 
-html[data-theme="poster"] {
-  --bg: #C5CEF4;
-  --paper: #DCE2FB;
-  --ink: #161D47;
-  --muted: #39427A;
-  --accent: #F2B632;
-  --on-accent: #161D47;
-  --line: #161D47;
-  --font-display: 'Unbounded', 'Arial Black', sans-serif;
-  --font-body: 'Manrope', 'Segoe UI', sans-serif;
-  --base-size: 16px;
-  --display-weight: 800;
-  --h2-size: clamp(1.7rem, 6vw, 2.4rem);
-  --align: left;
+html[data-theme="watercolor"] {
+  --bg: #FBF5F4;
+  --paper: #FFFFFF;
+  --ink: #3D2F35;
+  --muted: #86737B;
+  --accent: #A85C69;
+  --on-accent: #FFFFFF;
+  --line: #EEDCDD;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Lora', Georgia, serif;
+  --base-size: 17px;
+  --display-weight: 500;
+  --h2-size: 2.4rem;
+  --align: center;
   --btn-radius: 999px;
-  --card-radius: 24px;
+  --card-radius: 16px;
 }
 
-html[data-theme="night"] {
-  --bg: #151C33;
-  --paper: #1D2643;
-  --ink: #EFE6CF;
-  --muted: #ABA48F;
-  --accent: #D6B36A;
-  --on-accent: #151C33;
-  --line: rgba(214, 179, 106, 0.32);
-  --font-display: 'Forum', Georgia, serif;
-  --font-body: 'Cormorant Garamond', Georgia, serif;
-  --base-size: 20px;
+html[data-theme="linen"] {
+  --bg: #E4E2DB;
+  --paper: #F7F6F1;
+  --ink: #26303B;
+  --muted: #5F6B78;
+  --accent: #4F6E8E;
+  --on-accent: #F7F6F1;
+  --line: #D8D5CB;
+  --font-display: 'Alice', Georgia, serif;
+  --font-body: 'Manrope', 'Segoe UI', sans-serif;
+  --base-size: 16px;
   --display-weight: 400;
   --h2-size: 2.1rem;
   --align: center;
-  --btn-radius: 2px;
+  --btn-radius: 6px;
+  --card-radius: 6px;
+}
+
+html[data-theme="wreath"] {
+  --bg: #F3F1F6;
+  --paper: #FFFFFF;
+  --ink: #33304A;
+  --muted: #6E6A85;
+  --accent: #6F8160;
+  --on-accent: #FFFFFF;
+  --line: #E0DCE8;
+  --berry: #A99BC8;
+  --font-display: 'Forum', Georgia, serif;
+  --font-body: 'Manrope', 'Segoe UI', sans-serif;
+  --base-size: 16px;
+  --display-weight: 400;
+  --h2-size: 2.2rem;
+  --align: center;
+  --btn-radius: 999px;
+  --card-radius: 14px;
+}
+
+html[data-theme="herbarium"] {
+  --bg: #D6C3A0;
+  --paper: #FBF9F4;
+  --ink: #2E2A22;
+  --muted: #6F6656;
+  --accent: #6B7A3E;
+  --on-accent: #FBF9F4;
+  --line: #E4DCCB;
+  --font-display: 'Bad Script', 'Segoe Script', cursive;
+  --font-body: 'PT Serif', Georgia, serif;
+  --base-size: 17px;
+  --display-weight: 400;
+  --h2-size: 2.1rem;
+  --align: left;
+  --btn-radius: 4px;
   --card-radius: 4px;
 }
 
@@ -89,6 +126,7 @@ html {
 
 body {
   margin: 0;
+  overflow-x: clip;
   background: var(--bg);
   color: var(--ink);
   font-family: var(--font-body);
@@ -144,8 +182,7 @@ p {
 }
 
 .deco,
-.seal,
-.big-date {
+.seal {
   display: none;
 }
 
@@ -197,7 +234,7 @@ p {
 }
 
 html[data-theme="garden"] .intro p,
-html[data-theme="poster"] .intro p {
+html[data-theme="herbarium"] .intro p {
   margin-inline: 0;
 }
 
@@ -432,10 +469,6 @@ button:disabled {
   color: #C0392B;
 }
 
-html[data-theme="night"] .error {
-  color: #F08A7A;
-}
-
 .notice {
   color: var(--muted);
   font-style: italic;
@@ -502,7 +535,6 @@ html[data-theme="envelope"] .block::before {
 
 html[data-theme="garden"] .hero {
   padding-top: 150px;
-  overflow-x: clip;
 }
 
 html[data-theme="garden"] .deco-branch {
@@ -528,7 +560,9 @@ html[data-theme="garden"] .hero-date {
 }
 
 html[data-theme="garden"] .timeline,
-html[data-theme="garden"] .details dl {
+html[data-theme="garden"] .details dl,
+html[data-theme="herbarium"] .timeline,
+html[data-theme="herbarium"] .details dl {
   margin-inline: 0;
 }
 
@@ -549,129 +583,274 @@ html[data-theme="garden"] .swatches li::before {
   border-radius: 0 60% 0 60%;
 }
 
-/* ---------- Poster ---------- */
+/* ---------- Watercolor ---------- */
 
-html[data-theme="poster"] .hero {
-  padding-top: 40px;
+html[data-theme="watercolor"] .hero {
+  padding: 104px 0 56px;
 }
 
-html[data-theme="poster"] .big-date {
-  display: block;
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: clamp(5.5rem, 31vw, 11rem);
-  line-height: 0.86;
-  letter-spacing: -0.04em;
-  margin: 0 0 28px -0.04em;
-}
-
-html[data-theme="poster"] .big-date span {
-  display: block;
-}
-
-html[data-theme="poster"] .big-date span:nth-child(2) {
-  color: transparent;
-  -webkit-text-stroke: 2px var(--ink);
-}
-
-html[data-theme="poster"] .hero-pre {
-  display: none;
-}
-
-html[data-theme="poster"] .names {
-  font-size: clamp(1.6rem, 6.5vw, 2.4rem);
-  font-weight: 600;
-}
-
-html[data-theme="poster"] .names span {
-  display: inline;
-}
-
-html[data-theme="poster"] .amp {
-  font-size: 1em;
-  margin: 0 0.3em;
-}
-
-html[data-theme="poster"] .countdown {
-  display: inline-block;
-  margin-top: 16px;
-  padding: 6px 14px;
-  border-radius: 999px;
-  background: var(--accent);
-  color: var(--on-accent);
-  font-weight: 700;
-}
-
-html[data-theme="poster"] .block {
-  border-top-width: 3px;
-}
-
-html[data-theme="poster"] .timeline,
-html[data-theme="poster"] .details dl {
-  margin-inline: 0;
-}
-
-html[data-theme="poster"] .timeline time {
-  font-weight: 600;
-  color: var(--ink);
-}
-
-html[data-theme="poster"] .details dt,
-html[data-theme="poster"] .venue,
-html[data-theme="poster"] .person legend,
-html[data-theme="poster"] .greeting,
-html[data-theme="poster"] .thanks {
-  font-weight: 600;
-}
-
-html[data-theme="poster"] .links a {
-  border-width: 2px;
-  border-color: var(--ink);
-  font-weight: 600;
-}
-
-html[data-theme="poster"] button {
-  border-width: 2px;
-  border-color: var(--ink);
-  font-weight: 600;
-}
-
-html[data-theme="poster"] .swatches li::before {
-  border-radius: 14px;
-  border: 2px solid var(--ink);
-}
-
-/* ---------- Night ---------- */
-
-html[data-theme="night"] .hero {
-  padding: 110px 0 64px;
-  overflow: hidden;
-}
-
-html[data-theme="night"] .deco-sunburst {
+html[data-theme="watercolor"] .deco-wash {
   display: block;
   position: absolute;
-  inset: 0;
-  background: repeating-conic-gradient(from -90deg at 50% 100%, var(--line) 0deg 0.5deg, transparent 0.5deg 6deg);
-  -webkit-mask-image: radial-gradient(farthest-side at 50% 100%, #000 35%, transparent 100%);
-  mask-image: radial-gradient(farthest-side at 50% 100%, #000 35%, transparent 100%);
+  top: 0;
+  left: -80px;
+  right: -80px;
+  height: 420px;
+  background:
+    radial-gradient(closest-side at 28% 38%, rgba(232, 176, 174, 0.75), transparent),
+    radial-gradient(closest-side at 70% 28%, rgba(244, 208, 186, 0.8), transparent),
+    radial-gradient(closest-side at 58% 72%, rgba(198, 212, 188, 0.65), transparent),
+    radial-gradient(closest-side at 18% 78%, rgba(214, 196, 222, 0.55), transparent);
+  filter: blur(22px);
 }
 
-html[data-theme="night"] .names {
-  letter-spacing: 0.03em;
-}
-
-html[data-theme="night"] .hero-pre,
-html[data-theme="night"] .countdown {
+html[data-theme="watercolor"] .names,
+html[data-theme="watercolor"] h2,
+html[data-theme="watercolor"] .greeting,
+html[data-theme="watercolor"] .thanks {
   font-style: italic;
 }
 
-html[data-theme="night"] .hero-date {
-  color: var(--accent);
+html[data-theme="watercolor"] .names {
+  font-size: clamp(3rem, 12vw, 4.8rem);
 }
 
-html[data-theme="night"] .swatches li::before {
+html[data-theme="watercolor"] .block {
+  border-top: none;
+}
+
+html[data-theme="watercolor"] .block::before {
+  content: '';
+  display: block;
+  width: 96px;
+  height: 7px;
+  margin: 0 auto 36px;
+  border-radius: 60% 40% 55% 45%;
+  background: linear-gradient(90deg, rgba(168, 92, 105, 0), rgba(168, 92, 105, 0.45) 30%, rgba(232, 176, 174, 0.6) 70%, rgba(232, 176, 174, 0));
+  filter: blur(1.2px);
+}
+
+html[data-theme="watercolor"] .swatches li::before {
+  border-radius: 52% 48% 57% 43% / 47% 58% 42% 53%;
+  box-shadow: 0 0 14px 3px var(--c);
+}
+
+/* ---------- Linen ---------- */
+
+html[data-theme="linen"] body {
+  background-image:
+    repeating-linear-gradient(0deg, rgba(60, 50, 30, 0.035) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(60, 50, 30, 0.035) 0 1px, transparent 1px 3px);
+}
+
+html[data-theme="linen"] .page {
+  background: var(--paper);
+  margin: 32px auto;
+  padding: 0 48px 72px;
+  border-radius: 4px;
+  box-shadow: 0 18px 40px -26px rgba(38, 48, 59, 0.5);
+}
+
+html[data-theme="linen"] .page::before {
+  content: '';
+  position: absolute;
+  inset: 10px;
+  border: 2px dashed rgba(79, 110, 142, 0.42);
+  border-radius: 3px;
+  pointer-events: none;
+}
+
+html[data-theme="linen"] .hero {
+  padding-top: 88px;
+}
+
+html[data-theme="linen"] .seal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  width: 128px;
+  height: 128px;
+  margin: 0 auto 32px;
+  border-radius: 50%;
+  border: 7px solid #CBA77A;
+  box-shadow: 0 0 0 1px #A9875A, inset 0 0 0 1px #A9875A, 0 8px 16px -8px rgba(0, 0, 0, 0.35);
+  background:
+    repeating-linear-gradient(0deg, rgba(60, 50, 30, 0.05) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(60, 50, 30, 0.05) 0 1px, transparent 1px 3px),
+    #FBFAF6;
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: 2.1rem;
+}
+
+html[data-theme="linen"] .seal::before {
+  content: '';
+  position: absolute;
+  top: -19px;
+  left: 50%;
+  width: 18px;
+  height: 14px;
+  margin-left: -9px;
+  border: 1px solid #A9875A;
+  border-radius: 3px;
+  background: #CBA77A;
+}
+
+html[data-theme="linen"] .block {
+  border-top: 2px dashed rgba(79, 110, 142, 0.3);
+}
+
+html[data-theme="linen"] .swatches li::before {
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 4px rgba(255, 255, 255, 0.35);
+}
+
+/* ---------- Wreath ---------- */
+
+html[data-theme="wreath"] .seal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  width: 190px;
+  height: 190px;
+  margin: 0 auto 28px;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 2.8rem;
+  letter-spacing: 0.06em;
+}
+
+html[data-theme="wreath"] .wreath {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.wreath {
+  display: none;
+}
+
+.wreath .stem {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.4;
+}
+
+.wreath .leaf {
+  fill: var(--accent);
+}
+
+.wreath .berry {
+  fill: var(--berry);
+}
+
+html[data-theme="wreath"] .names {
+  letter-spacing: 0.02em;
+}
+
+html[data-theme="wreath"] .hero-date {
+  letter-spacing: 0.04em;
+}
+
+html[data-theme="wreath"] .swatches li::before {
   box-shadow: 0 0 0 1px var(--line), 0 0 0 5px var(--bg), 0 0 0 6px var(--line);
+}
+
+/* ---------- Herbarium ---------- */
+
+html[data-theme="herbarium"] body {
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px),
+    radial-gradient(rgba(70, 45, 10, 0.06) 1px, transparent 1px);
+  background-size: 7px 7px, 11px 11px;
+}
+
+html[data-theme="herbarium"] .hero {
+  padding-top: 150px;
+}
+
+html[data-theme="herbarium"] .deco-branch {
+  display: block;
+  position: absolute;
+  top: 8px;
+  right: -40px;
+  width: 340px;
+  color: #5E6B33;
+  opacity: 0.9;
+}
+
+html[data-theme="herbarium"] .hero::after {
+  content: '';
+  position: absolute;
+  top: 126px;
+  right: 120px;
+  width: 72px;
+  height: 22px;
+  background: rgba(247, 242, 222, 0.72);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  transform: rotate(34deg);
+}
+
+html[data-theme="herbarium"] .names {
+  font-size: clamp(3rem, 12vw, 4.6rem);
+}
+
+html[data-theme="herbarium"] .amp {
+  margin: 0;
+}
+
+html[data-theme="herbarium"] .hero-pre,
+html[data-theme="herbarium"] .countdown {
+  color: #5B5040;
+}
+
+html[data-theme="herbarium"] .block {
+  position: relative;
+  margin: 36px 0;
+  padding: 36px 28px 28px;
+  border: none;
+  border-radius: 2px;
+  background: var(--paper);
+  box-shadow: 0 1px 2px rgba(60, 40, 10, 0.15), 0 12px 22px -14px rgba(60, 40, 10, 0.45);
+  transform: rotate(-0.4deg);
+}
+
+html[data-theme="herbarium"] .block:nth-of-type(even) {
+  transform: rotate(0.5deg);
+}
+
+html[data-theme="herbarium"] .block.rsvp {
+  transform: none;
+}
+
+html[data-theme="herbarium"] .block::before {
+  content: '';
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  width: 96px;
+  height: 24px;
+  margin-left: -48px;
+  background: rgba(247, 242, 222, 0.78);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  transform: rotate(-2deg);
+}
+
+html[data-theme="herbarium"] .timeline time,
+html[data-theme="herbarium"] .details dt,
+html[data-theme="herbarium"] .venue {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+html[data-theme="herbarium"] .swatches li::before {
+  border-radius: 3px;
+  box-shadow: 0 1px 3px rgba(60, 40, 10, 0.25);
 }
 
 /* ---------- Theme switcher (preview only) ---------- */
@@ -716,17 +895,29 @@ html[data-theme="night"] .swatches li::before {
 /* ---------- Small screens ---------- */
 
 @media (max-width: 560px) {
-  html[data-theme="envelope"] .page {
+  html[data-theme="envelope"] .page,
+  html[data-theme="linen"] .page {
     margin: 12px;
     padding: 0 24px 72px;
   }
 
-  html[data-theme="garden"] .deco-branch {
+  html[data-theme="garden"] .deco-branch,
+  html[data-theme="herbarium"] .deco-branch {
     width: 250px;
     right: -46px;
   }
 
-  html[data-theme="garden"] .hero {
+  html[data-theme="garden"] .hero,
+  html[data-theme="herbarium"] .hero {
     padding-top: 120px;
+  }
+
+  html[data-theme="herbarium"] .hero::after {
+    top: 94px;
+    right: 62px;
+  }
+
+  html[data-theme="herbarium"] .block {
+    padding: 32px 20px 24px;
   }
 }
